@@ -319,17 +319,8 @@
           alert('Login successful! Welcome back, ' + user.firstName);
           window.location.href = 'dashboard.html';
         } else {
-          // For demo purposes, allow any login
-          const demoUser = {
-            firstName: 'John',
-            lastName: 'Doe',
-            email: email.value,
-            phone: '+91 98765 43210',
-            memberSince: new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
-          };
-          localStorage.setItem('currentUser', JSON.stringify(demoUser));
-          alert('Login successful! Welcome back.');
-          window.location.href = 'dashboard.html';
+          password.classList.add('is-invalid');
+          alert('Email or password is incorrect. Please register first if you do not have an account.');
         }
       }
     });

@@ -689,6 +689,7 @@
       if (firstName && lastName && email) {
         // Update current user in localStorage
         const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+        const previousEmail = currentUser.email;
         currentUser.firstName = firstName;
         currentUser.lastName = lastName;
         currentUser.email = email;
@@ -698,7 +699,7 @@
         
         // Also update in users array
         const users = JSON.parse(localStorage.getItem('users') || '[]');
-        const userIndex = users.findIndex(u => u.email === currentUser.email);
+        const userIndex = users.findIndex(u => u.email === previousEmail);
         if (userIndex !== -1) {
           users[userIndex] = currentUser;
           localStorage.setItem('users', JSON.stringify(users));

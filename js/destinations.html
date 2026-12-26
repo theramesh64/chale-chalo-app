@@ -223,13 +223,13 @@
         </div>
         <div class="col-md-9">
           <div class="d-flex flex-wrap gap-2">
-            <button class="btn btn-outline-primary btn-sm active">All</button>
-            <button class="btn btn-outline-primary btn-sm">Beach</button>
-            <button class="btn btn-outline-primary btn-sm">Mountains</button>
-            <button class="btn btn-outline-primary btn-sm">Heritage</button>
-            <button class="btn btn-outline-primary btn-sm">Adventure</button>
-            <button class="btn btn-outline-primary btn-sm">Spiritual</button>
-            <button class="btn btn-outline-primary btn-sm">Wildlife</button>
+            <button type="button" class="btn btn-outline-primary btn-sm active" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="btn btn-outline-primary btn-sm" data-filter="beach" aria-pressed="false">Beach</button>
+            <button type="button" class="btn btn-outline-primary btn-sm" data-filter="mountains" aria-pressed="false">Mountains</button>
+            <button type="button" class="btn btn-outline-primary btn-sm" data-filter="heritage" aria-pressed="false">Heritage</button>
+            <button type="button" class="btn btn-outline-primary btn-sm" data-filter="adventure" aria-pressed="false">Adventure</button>
+            <button type="button" class="btn btn-outline-primary btn-sm" data-filter="spiritual" aria-pressed="false">Spiritual</button>
+            <button type="button" class="btn btn-outline-primary btn-sm" data-filter="wildlife" aria-pressed="false">Wildlife</button>
           </div>
         </div>
       </div>
@@ -246,7 +246,7 @@
         <div class="col">
           <div class="card destination-card h-100">
             <div class="card-img-top position-relative">
-              <img src="https://images.unsplash.com/photo-1564507592333-c60657eea523?w=600&h=400&fit=crop" class="card-img-top" alt="Taj Mahal">
+              <img src="../image/destination-agra.jpg" class="card-img-top" alt="Taj Mahal in Agra" loading="lazy">
               <span class="price-badge">₹15,000</span>
             </div>
             <div class="card-body">
@@ -278,7 +278,7 @@
         <div class="col">
           <div class="card destination-card h-100">
             <div class="card-img-top position-relative">
-              <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=600&h=400&fit=crop" class="card-img-top" alt="Goa Beaches">
+              <img src="../image/destination-goa.jpg" class="card-img-top" alt="Beach in Goa" loading="lazy">
               <span class="price-badge">₹25,000</span>
             </div>
             <div class="card-body">
@@ -310,7 +310,7 @@
         <div class="col">
           <div class="card destination-card h-100">
             <div class="card-img-top position-relative">
-              <img src="https://images.unsplash.com/photo-1477587458883-47145ed94245?w=600&h=400&fit=crop" class="card-img-top" alt="Jaipur">
+              <img src="../image/destination-jaipur.jpg" class="card-img-top" alt="Pink sandstone architecture in Jaipur" loading="lazy">
               <span class="price-badge">₹20,000</span>
             </div>
             <div class="card-body">
@@ -342,7 +342,7 @@
         <div class="col">
           <div class="card destination-card h-100">
             <div class="card-img-top position-relative">
-              <img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=600&h=400&fit=crop" class="card-img-top" alt="Kerala Backwaters">
+              <img src="../image/destination-kerala.jpg" class="card-img-top" alt="Kerala backwaters" loading="lazy">
               <span class="price-badge">₹35,000</span>
             </div>
             <div class="card-body">
@@ -374,7 +374,7 @@
         <div class="col">
           <div class="card destination-card h-100">
             <div class="card-img-top position-relative">
-              <img src="https://images.unsplash.com/photo-1596178065887-1198b6148b2b?w=600&h=400&fit=crop" class="card-img-top" alt="Rajasthan">
+              <img src="../image/destination-rajasthan.jpg" class="card-img-top" alt="Historic architecture in Rajasthan" loading="lazy">
               <span class="price-badge">₹45,000</span>
             </div>
             <div class="card-body">
@@ -406,7 +406,7 @@
         <div class="col">
           <div class="card destination-card h-100">
             <div class="card-img-top position-relative">
-              <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a3?w=600&h=400&fit=crop" class="card-img-top" alt="Manali">
+              <img src="../image/destination-manali.jpg" class="card-img-top" alt="Mountain landscape in Manali" loading="lazy">
               <span class="price-badge">₹30,000</span>
             </div>
             <div class="card-body">
@@ -434,11 +434,41 @@
           </div>
         </div>
 
+        <!-- Sikkim -->
+        <div class="col">
+          <div class="card destination-card h-100">
+            <div class="card-img-top position-relative">
+              <img src="../image/destination-sikkim.jpg" class="card-img-top" alt="Gangtok city in Sikkim" loading="lazy">
+              <span class="price-badge">₹24,000</span>
+            </div>
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <h5 class="card-title fw-bold">Sikkim</h5>
+                <div class="rating">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-star-fill" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/></svg>
+                  4.8
+                </div>
+              </div>
+              <p class="card-text text-muted small mb-2">Sikkim, India</p>
+              <p class="card-text">Discover Himalayan views, peaceful monasteries, alpine lakes, and charming mountain towns.</p>
+              <div class="destination-features">
+                <span class="feature-tag">Mountains</span>
+                <span class="feature-tag">Culture</span>
+                <span class="feature-tag">Nature</span>
+              </div>
+              <div class="d-grid gap-2">
+                <a href="#" class="btn btn-primary btn-custom" data-bs-toggle="modal" data-bs-target="#bookingModal" data-destination="Sikkim">Book Now</a>
+                <a href="#" class="btn btn-outline-primary btn-custom">View Details</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <!-- Rishikesh (Adventure) -->
         <div class="col">
           <div class="card destination-card h-100">
             <div class="card-img-top position-relative">
-              <img src="https://images.unsplash.com/photo-1596178065887-1198b6148b2b?w=600&h=400&fit=crop" class="card-img-top" alt="Rishikesh">
+              <img src="../image/destination-rishikesh.jpg" class="card-img-top" alt="Ganga river in Rishikesh" loading="lazy">
               <span class="price-badge">₹18,000</span>
             </div>
             <div class="card-body">
@@ -470,7 +500,7 @@
         <div class="col">
           <div class="card destination-card h-100">
             <div class="card-img-top position-relative">
-              <img src="https://images.unsplash.com/photo-1561361513-2d000a50f0dc?w=600&h=400&fit=crop" class="card-img-top" alt="Varanasi">
+              <img src="../image/destination-varanasi.jpg" class="card-img-top" alt="Varanasi ghats" loading="lazy">
               <span class="price-badge">₹12,000</span>
             </div>
             <div class="card-body">
@@ -502,7 +532,7 @@
         <div class="col">
           <div class="card destination-card h-100">
             <div class="card-img-top position-relative">
-              <img src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=600&h=400&fit=crop" class="card-img-top" alt="Jim Corbett">
+              <img src="../image/destination-corbett.jpg" class="card-img-top" alt="Wildlife in Jim Corbett National Park" loading="lazy">
               <span class="price-badge">₹22,000</span>
             </div>
             <div class="card-body">
@@ -534,7 +564,7 @@
         <div class="col">
           <div class="card destination-card h-100">
             <div class="card-img-top position-relative">
-              <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=600&h=400&fit=crop" class="card-img-top" alt="Andaman">
+              <img src="../image/destination-andaman.jpg" class="card-img-top" alt="Tropical beach in the Andaman Islands" loading="lazy">
               <span class="price-badge">₹40,000</span>
             </div>
             <div class="card-body">
@@ -566,7 +596,7 @@
         <div class="col">
           <div class="card destination-card h-100">
             <div class="card-img-top position-relative">
-              <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=600&h=400&fit=crop" class="card-img-top" alt="Ladakh">
+              <img src="../image/destination-ladakh.jpg" class="card-img-top" alt="Mountain landscape in Ladakh" loading="lazy">
               <span class="price-badge">₹38,000</span>
             </div>
             <div class="card-body">
@@ -632,6 +662,7 @@
                     <option value="Kerala">
                     <option value="Rajasthan">
                     <option value="Manali">
+                    <option value="Sikkim">
                     <option value="Rishikesh">
                     <option value="Varanasi">
                     <option value="Jim Corbett">
@@ -727,6 +758,31 @@
     integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy5GnIdHN24WjQ6uHCwXt4" crossorigin="anonymous"></script>
   
   <script>
+    // Filter destination cards by their feature tags.
+    const destinationFilterButtons = document.querySelectorAll('[data-filter]');
+    const destinationCards = document.querySelectorAll('#destinations .destination-card');
+
+    destinationFilterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        const selectedFilter = button.dataset.filter;
+
+        destinationFilterButtons.forEach(filterButton => {
+          const isSelected = filterButton === button;
+          filterButton.classList.toggle('active', isSelected);
+          filterButton.setAttribute('aria-pressed', String(isSelected));
+        });
+
+        destinationCards.forEach(card => {
+          const cardColumn = card.closest('.col');
+          const categories = Array.from(card.querySelectorAll('.feature-tag'), tag =>
+            tag.textContent.trim().toLowerCase()
+          );
+          const matches = selectedFilter === 'all' || categories.includes(selectedFilter);
+          cardColumn.classList.toggle('d-none', !matches);
+        });
+      });
+    });
+
     // Set destination in modal when book button is clicked
     document.querySelectorAll('[data-bs-toggle="modal"][data-destination]').forEach(button => {
       button.addEventListener('click', function() {
@@ -738,14 +794,30 @@
     // Submit booking function
     function submitBooking() {
       const form = document.getElementById('bookingForm');
-      if (form.checkValidity()) {
-        alert('Booking request submitted successfully! We will contact you shortly.');
-        const modal = bootstrap.Modal.getInstance(document.getElementById('bookingModal'));
-        modal.hide();
-        form.reset();
-      } else {
-        form.reportValidity();
+      if (!form.reportValidity()) return;
+      const booking = {
+        reference: 'CC' + Date.now().toString(36).toUpperCase(),
+        destination: document.getElementById('destination').value.trim(),
+        travelDate: document.getElementById('travelDate').value,
+        people: Number(document.getElementById('numberOfPeople').value),
+        name: document.getElementById('fullName').value.trim(),
+        email: document.getElementById('emailAddress').value.trim(),
+        createdAt: new Date().toISOString(),
+        status: 'Pending confirmation'
+      };
+      const bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+      bookings.push(booking);
+      localStorage.setItem('bookings', JSON.stringify(bookings));
+      localStorage.setItem('latestBooking', JSON.stringify(booking));
+      const user = JSON.parse(localStorage.getItem('currentUser') || 'null');
+      if (user) {
+        user.bookings = [...(user.bookings || []), booking];
+        localStorage.setItem('currentUser', JSON.stringify(user));
+        const users = JSON.parse(localStorage.getItem('users') || '[]');
+        const index = users.findIndex(item => item.email === user.email);
+        if (index >= 0) { users[index] = user; localStorage.setItem('users', JSON.stringify(users)); }
       }
+      window.location.href = 'booking-confirmation.html';
     }
   </script>
 </body>

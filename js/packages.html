@@ -289,7 +289,7 @@
               <ul class="package-features">
                 <li><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-check-circle" viewBox="0 0 16 16"><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/></svg> 3-Star Beach Resort</li>
                 <li><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-check-circle" viewBox="0 0 16 16"><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/></svg> Daily Breakfast</li>
-                <li><svg xmlns="http://www.w3.org/2000 tslint="line"height="1.6; padding-top: 70px; width=" 16" height="16" fill="currentColor" class="bi bi-check-circle" viewBox="0 0 16 16"><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/></svg> Airport Transfers</li>
+                <li><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-check-circle" viewBox="0 0 16 16"><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/></svg> Airport Transfers</li>
                 <li><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-check-circle" viewBox="0 0 16 16"><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/></svg> Beach Activities</li>
               </ul>
               <div class="mb-3">
@@ -613,14 +613,30 @@
     // Submit booking function
     function submitBooking() {
       const form = document.getElementById('bookingForm');
-      if (form.checkValidity()) {
-        alert('Booking request submitted successfully! We will contact you shortly.');
-        const modal = bootstrap.Modal.getInstance(document.getElementById('bookingModal'));
-        modal.hide();
-        form.reset();
-      } else {
-        form.reportValidity();
+      if (!form.reportValidity()) return;
+      const booking = {
+        reference: 'CC' + Date.now().toString(36).toUpperCase(),
+        package: document.getElementById('package').value.trim(),
+        travelDate: document.getElementById('travelDate').value,
+        people: Number(document.getElementById('numberOfPeople').value),
+        name: document.getElementById('fullName').value.trim(),
+        email: document.getElementById('emailAddress').value.trim(),
+        createdAt: new Date().toISOString(),
+        status: 'Pending confirmation'
+      };
+      const bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+      bookings.push(booking);
+      localStorage.setItem('bookings', JSON.stringify(bookings));
+      localStorage.setItem('latestBooking', JSON.stringify(booking));
+      const user = JSON.parse(localStorage.getItem('currentUser') || 'null');
+      if (user) {
+        user.bookings = [...(user.bookings || []), booking];
+        localStorage.setItem('currentUser', JSON.stringify(user));
+        const users = JSON.parse(localStorage.getItem('users') || '[]');
+        const index = users.findIndex(item => item.email === user.email);
+        if (index >= 0) { users[index] = user; localStorage.setItem('users', JSON.stringify(users)); }
       }
+      window.location.href = 'booking-confirmation.html';
     }
   </script>
 </body>
